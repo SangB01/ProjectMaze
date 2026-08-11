@@ -11,6 +11,11 @@
 *.sln.docstates
 *.env
 
+*.lib
+*.dll
+[li]cludes/
+[Ll]ib/
+
 # User-specific files (MonoDevelop/Xamarin Studio)
 *.userprefs
 
