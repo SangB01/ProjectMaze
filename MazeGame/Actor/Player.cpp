@@ -1,5 +1,7 @@
 ﻿#include "Player.h"
+#include <Engine/Engine.h>
 #include <Input/Input.h>
+#include <Level/Level.h>
 
 // 플레이어 생성
 // 전제 - 1. 플레이어는 미로 내부에서 랜덤의 위치에서 생성된다.
@@ -14,7 +16,9 @@ Player::Player(const Vector2& mazePosition)
 
 }
 
-void Player::Tick(float delatTime)
+void Player::Tick(float deltaTime)
 {
+	super::Tick(deltaTime);
+
 
 }

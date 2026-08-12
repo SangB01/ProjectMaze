@@ -1,12 +1,9 @@
-#include <Engine/Engine.h>
 #include <Level/MazeLevel.h>
-
+#include <Game/Game.h>
 
 int main() {
-	Craft::Engine engine;
+	SetConsoleTitleA("The MAZE");
 
-	engine.AddNewLevel<Craft::MazeLevel>();
-	engine.Run();
-
-	return 0;
+	Game game;
+	game.Run();
 }

@@ -3,7 +3,7 @@
 #include <Level/MazeMap.h>
 #include <string>
 
-namespace Craft {
+using namespace Craft;
 	class MazeActor : public Actor
 	{
 		TYPE_DECLARATIONS(MazeActor, Actor)
@@ -22,5 +22,5 @@ namespace Craft {
 
 	};
 
-}
+
 

@@ -3,7 +3,7 @@
 
 #include <algorithm>
 
-namespace Craft {
+using namespace Craft;
 	MazeMap::MazeMap(int width, int height)
 		: width(width), height(height), tiles(
 			height, std::vector<TileType>(width, TileType::Wall)
@@ -96,4 +96,3 @@ namespace Craft {
 		}
 	}
 
-}

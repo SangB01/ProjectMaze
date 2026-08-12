@@ -9,6 +9,6 @@ public:
 	Player(const Craft::Vector2& position);
 
 private:
-	virtual void Tick(float delatTime) override;
+	virtual void Tick(float deltaTime) override;
 };
 

@@ -2,7 +2,7 @@
 #include <Actor/MazeActor.h>
 #include <Util/Util.h>
 
-namespace Craft {
+
 	MazeLevel::MazeLevel()
 		: leftMaze(27,19),rightMaze(27,19)
 	{
@@ -36,4 +36,8 @@ namespace Craft {
 		SpawnActor<MazeActor>(&leftMaze, leftOrigin);
 		SpawnActor<MazeActor>(&rightMaze, rightOrigin);
 	}
-}
+
+	void MazeLevel::Tick(float deltaTime) 
+	{
+	
+	}

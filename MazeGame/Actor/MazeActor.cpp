@@ -2,7 +2,6 @@
 #include <Render/Renderer.h>
 #include <Math/Color.h>
 
-namespace Craft {
 	MazeActor::MazeActor(MazeMap* maze, const Vector2& position)
 		:super(L"", position, Color::Yellow), maze(maze)
 	{
@@ -58,4 +57,3 @@ namespace Craft {
 
 		return L' ';
 	}
-}

@@ -17,7 +17,7 @@ namespace Craft {
 	{
 	public:
 		MazeMap(int width, int height);
-		
+
 		// 미로 생성
 		void Generate();
 
@@ -29,11 +29,11 @@ namespace Craft {
 			return height;
 		}
 
-		bool IsInside(const Vector2 & position) const;
+		bool IsInside(const Vector2& position) const;
 
 		// Player가 갈 수 있는지 확인
 		bool IsWalkable(const Vector2& position) const;
-		
+
 		// 좌표에 무슨 타일인지 가져오는 함수
 		TileType GetTile(const Vector2& position) const;
 
@@ -52,6 +52,5 @@ namespace Craft {
 		// 벽 뚫기 함수
 		void GenerateDFS(const Vector2& position);
 	};
-
 }
 
