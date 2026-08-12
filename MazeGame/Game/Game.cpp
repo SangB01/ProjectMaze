@@ -1,6 +1,6 @@
 ﻿#include "Game.h"
-#include<Level/MazeLevel.h>
-#include<Level/MenuLevel.h>
+#include <Level/MazeLevel.h>
+#include <Level/MenuLevel.h>
 
 Game::Game()
 {
