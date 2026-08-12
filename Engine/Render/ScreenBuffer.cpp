@@ -61,9 +61,9 @@ namespace Craft {
 		// 화면에 설정된 글자 수
 		DWORD writtenCount = 0;
 
-		BOOL result = FillConsoleOutputCharacterA(
+		BOOL result = FillConsoleOutputCharacterW(
 			buffer,
-			' ',
+			L' ',
 			size.x * size.y,
 			Vector2::Zero,
 			&writtenCount
@@ -83,7 +83,7 @@ namespace Craft {
 			static_cast<short>(size.x - 1)  , 
 			static_cast<short>(size.y - 1)};
 		// 콘솔에 CHAR_INFO 타입으로 글자 쓰는 함수
-		BOOL result = WriteConsoleOutputA(
+		BOOL result = WriteConsoleOutputW(
 			buffer,
 			charInfo,
 			size,

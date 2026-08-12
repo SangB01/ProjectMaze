@@ -3,8 +3,11 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="Engine/Engine.vcxproj">
+  <Project Path="Engine/Engine.vcxproj" Id="6ed3632c-fdd4-403a-8b51-c3110ca4946a">
     <Build Solution="*|x86" Project="false" />
   </Project>
-  <Project Path="MazeGame/MazeGame.vcxproj" />
+  <Project Path="MazeGame/MazeGame.vcxproj" Id="9eab243a-f7c5-4ce6-8dd9-27b9d28e2782">
+    <BuildDependency Project="Engine/Engine.vcxproj" />
+    <Build Solution="*|x86" Project="false" />
+  </Project>
 </Solution>

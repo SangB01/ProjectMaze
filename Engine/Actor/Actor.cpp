@@ -5,7 +5,7 @@
 namespace Craft
 {
 	Actor::Actor(
-		const std::string& image,
+		const std::wstring& image,
 		const Vector2& position,
 		Color color)
 		:image(image), position(position), color(color),

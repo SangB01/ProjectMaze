@@ -18,7 +18,7 @@ namespace Craft
 		TYPE_DECLARATIONS(Actor, CraftObject)
 	public:
 		Actor(
-			const std::string& image = "",
+			const std::wstring& image = L"",
 			const Vector2& position = Vector2::Zero,
 			Color color = Color::White
 		);
@@ -50,7 +50,7 @@ namespace Craft
 		inline int GetWidth() const { return width; }
 
 		// 액터의 이미지 설정 함수
-		inline void ChangeImage(const std::string& newImage) {
+		inline void ChangeImage(const std::wstring& newImage) {
 			// 이미지 길이 설정
 			width = static_cast<int>(newImage.length());
 
@@ -72,7 +72,7 @@ namespace Craft
 		std::weak_ptr<Level> owner;
 
 		// 화면에 그릴 글자
-		std::string image;
+		std::wstring image;
 
 		// 글자 색상
 		Color color = Color::White;

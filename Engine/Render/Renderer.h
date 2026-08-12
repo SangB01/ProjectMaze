@@ -32,7 +32,7 @@ namespace Craft {
 		// 화면에 그릴 데이터를 명령 단위로 저장하기 위한 구조체
 		struct RenderCommand {
 			// 화면에 그릴 문자 값
-			std::string image;
+			std::wstring image;
 
 			// 위치
 			Vector2 position = Vector2::Zero;
@@ -51,7 +51,7 @@ namespace Craft {
 
 		// 화면에 그릴 데이터를 전달하는 함수
 		void Submit(
-			const std::string& image,
+			const std::wstring& image,
 			const Vector2& position,
 			Color color = Color::White,
 			int sortingOrder = 0

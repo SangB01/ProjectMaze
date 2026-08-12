@@ -178,6 +178,15 @@ namespace Craft {
 		renderer->Draw();
 	}
 	
+	void Engine::SavePreviousInputStates()
+	{
+		assert(input);
+		if (!input) {
+			return;
+		}
+		input->SavePreviousStates();
+	}
+
 	void Engine::Shutdown()
 	{
 	}
@@ -239,4 +248,5 @@ namespace Craft {
 		fclose(file);
 		file = nullptr;
 	}
+
 }
