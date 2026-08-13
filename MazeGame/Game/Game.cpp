@@ -1,27 +1,44 @@
 ﻿#include "Game.h"
 #include <Level/MazeLevel.h>
 #include <Level/MenuLevel.h>
+#include <Level/MainMenuLevel.h>
 
 Game::Game()
 {
 	// 두 레벨 생성 및 배열에 추가
 	levelList.emplace_back(std::make_shared < MazeLevel>());
 	levelList.emplace_back(std::make_shared < MenuLevel>());
+	levelList.emplace_back(std::make_shared <MainMenuLevel>());
 
 	// 시작 상태 설정
-	state = State::GamePlay;
+	state = State::MainMenu;
 
 	// 게임 시작 시 활성화할 레벨 설정
 	mainLevel = levelList[(int)state];
 }
 
+void Game::StartGame()
+{
+	state = State::GamePlay;
+
+	mainLevel =
+		levelList[static_cast<int>(state)];
+}
+
 void Game::ToggleMenu()
 {
-	int stateIndex = static_cast<int>(state);
-	// 인덱스를 1->0. 0->1로 토글하는 공식
-	int nextState = 1 - stateIndex;
+	// 게임 → Pause 메뉴
+	if (state == State::GamePlay)
+	{
+		state = State::Menu;
+	}
 
-	// 레벨 설정 및 상태 값 업데이트
-	mainLevel = levelList[nextState];
-	state = static_cast<State>(nextState);
+	// Pause 메뉴 → 게임
+	else if (state == State::Menu)
+	{
+		state = State::GamePlay;
+	}
+
+	mainLevel =
+		levelList[static_cast<int>(state)];
 }

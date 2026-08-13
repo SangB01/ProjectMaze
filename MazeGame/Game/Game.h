@@ -6,6 +6,7 @@
 enum class State {
 	GamePlay = 0,
 	Menu = 1,
+	MainMenu = 2,
 	Length
 };
 
@@ -16,6 +17,8 @@ public:
 	Game();
 	~Game() = default;
 
+	void StartGame();
+
 	// 메뉴 / 게임 레벨을 전환하는 함수
 	void ToggleMenu();
 
@@ -24,6 +27,6 @@ private:
 	std::vector<std::shared_ptr<Craft::Level>> levelList;
 
 	// 현재 활성화된 레벨의 상태를 나타내는 변수
-	State state = State::GamePlay;
+	State state = State::MainMenu;
 };
 
