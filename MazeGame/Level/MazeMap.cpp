@@ -52,6 +52,39 @@ using namespace Craft;
 		tiles[position.y][position.x] = type;
 	}
 
+	bool Craft::MazeMap::randomPathPosition(Vector2& outPosition)
+	{
+		while (true) {
+			int x = Util::RandomRange(1, width - 2); // (1,0)부터 
+			int y = Util::RandomRange(1, height - 2); // (0,1)부터 
+
+			Vector2 randomPosition(x, y);
+
+			// 랜덤 위치에 길인지 여부 확인
+			if (GetTile(randomPosition) != TileType::Path) {
+				continue;
+			}
+
+			outPosition = randomPosition;
+			return true;
+		}	
+	}
+
+	bool Craft::MazeMap::TilePosition(TileType type, Vector2& outPosition)
+	{
+		for (int y = 0; y < height; ++y) {
+			for (int x = 0; x < width; ++x) {
+				Vector2 position(x, y);
+				if (GetTile(position) == type) {
+					outPosition = position;
+					return true;
+				}
+			}
+		}
+
+		return false;
+	}
+
 	void MazeMap::GenerateDFS(const Vector2& position)
 	{
 		SetTile(position, TileType::Path);

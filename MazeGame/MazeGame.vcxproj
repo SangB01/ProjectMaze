@@ -100,6 +100,7 @@
   <ItemGroup>
     <ClCompile Include="Actor\MazeActor.cpp" />
     <ClCompile Include="Actor\Player.cpp" />
+    <ClCompile Include="Actor\PortalActor.cpp" />
     <ClCompile Include="Game\Game.cpp" />
     <ClCompile Include="Level\MazeLevel.cpp" />
     <ClCompile Include="Level\MazeMap.cpp" />
@@ -109,6 +110,7 @@
   <ItemGroup>
     <ClInclude Include="Actor\MazeActor.h" />
     <ClInclude Include="Actor\Player.h" />
+    <ClInclude Include="Actor\PortalActor.h" />
     <ClInclude Include="Game\Game.h" />
     <ClInclude Include="Level\MazeLevel.h" />
     <ClInclude Include="Level\MazeMap.h" />

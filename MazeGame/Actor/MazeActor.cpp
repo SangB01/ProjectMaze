@@ -43,16 +43,18 @@
 			return L' ';
 
 		case TileType::Portal1:
-			return L'O';
+			return L'▣';
 
 		case TileType::Portal2:
-			return L'P';
+			return L'▣';
 
 		case TileType::Portal3:
-			return L'B';
+			return L'▣';
 
 		case TileType::Exit:
-			return L'T';
+			return L'◇';
+		case TileType::Key:
+			return L'◆';
 		}
 
 		return L' ';

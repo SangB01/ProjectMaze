@@ -15,9 +15,19 @@ using namespace Craft;
 
 		virtual void Tick(float deltaTime) override;
 
+		bool PortalDestination(
+			MazeMap* currentMaze,
+			TileType portalType,
+			MazeMap*& outMaze,
+			Vector2& outOrigin,
+			Vector2& outPosition
+		);
+
 	private:
 		MazeMap leftMaze;
 		MazeMap rightMaze;
 
+		Vector2 leftOrigin = Vector2::Zero;
+		Vector2 rightOrigin = Vector2::Zero;
 	};
 

@@ -23,6 +23,8 @@ private:
 	// 방향키 입력 한 번당 한 칸 이동
 	bool Move(const Vector2& direction);
 
+	void PortalCheck();
+
 private:
 	// 현재 플레이어가 속한 미로
 	MazeMap* maze = nullptr;

@@ -1,5 +1,6 @@
 ﻿#include "Player.h"
 #include <Input/Input.h>
+#include <Level/MazeLevel.h>
 
 using namespace Craft;
 
@@ -77,5 +78,38 @@ bool Player::Move(const Vector2& direction)
 	// 실제 화면상의 Player 위치 변경
 	SetPosition(mazeOrigin + mazePosition);
 
+ 	PortalCheck();
+
 	return true;
+}
+
+void Player::PortalCheck()
+{
+	if (!maze) {
+		return;
+	}
+
+	TileType currentTile = maze->GetTile(mazePosition);
+
+	if (currentTile != TileType::Portal1 &&
+		currentTile != TileType::Portal2 &&
+		currentTile != TileType::Portal3) {
+		return;
+	}
+
+	std::shared_ptr<MazeLevel> level = Cast<MazeLevel>(GetOwner());
+
+	MazeMap* destinationMaze = nullptr;
+	Vector2 destinationOrigin;
+	Vector2 destinationPosition;
+	
+	if (!level->PortalDestination(maze, currentTile, destinationMaze, destinationOrigin, destinationPosition)) {
+		return;
+	}
+
+	maze = destinationMaze;
+	mazeOrigin = destinationOrigin;
+	mazePosition = destinationPosition;
+
+	SetPosition(mazeOrigin + mazePosition);
 }

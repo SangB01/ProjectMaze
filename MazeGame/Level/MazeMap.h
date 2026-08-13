@@ -11,7 +11,8 @@ namespace Craft {
 		Portal1,
 		Portal2,
 		Portal3,
-		Exit
+		Exit,
+		Key
 	};
 	class MazeMap
 	{
@@ -39,6 +40,11 @@ namespace Craft {
 
 		// 미로 생성 시 좌표를 가져오는 함수
 		void SetTile(const Vector2& position, TileType type);
+
+		// 랜덤 위치 값 판단 
+		bool randomPathPosition(Vector2& outPosition);
+
+		bool TilePosition(TileType type, Vector2& outPosition);
 
 	private:
 		int width = 0;
