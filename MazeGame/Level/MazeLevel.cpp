@@ -1,14 +1,17 @@
 ﻿#include "MazeLevel.h"
 #include <Actor/MazeActor.h>
+#include <Actor/ExitActor.h>
+#include <Actor/KeyActor.h>
 #include <Util/Util.h>
 #include <Input/Input.h>
 #include <Game/Game.h>
 #include <Windows.h>
+#include <cmath>
 #include <Actor/Player.h>
 
 
 	MazeLevel::MazeLevel()
-		: leftMaze(27,19),rightMaze(27,19)
+		: leftMaze(27,19),rightMaze(27,19),timer(60.0f)
 	{
 	}
 	MazeLevel::~MazeLevel()
@@ -68,14 +71,28 @@
 
 		// 플레이어 생성
 		SpawnActor<Player>(&leftMaze, leftOrigin, playerStartPosition);
+
+		SpawnActor<ExitActor>(&rightMaze, rightOrigin);
+
+		SpawnActor<KeyActor>(&leftMaze, leftOrigin);
 		
 		// 포탈 생성
 		//SpawnActor
+		timerText = SpawnActor<Actor>(L"Time : ", Vector2(38, 2), Color::White);
 	}
 
 	void MazeLevel::Tick(float deltaTime) 
 	{
 		super::Tick(deltaTime);
+
+		timer.Tick(deltaTime);
+
+		int Timer = static_cast<int>(std::ceill(timer.RemainTime()));
+		if (timerText) {
+			timerText->ChangeImage(
+				L"Time : " + std::to_wstring(Timer));
+		}
+
 		if (Input::Get().GetKeyDown(VK_ESCAPE)) {
 			Game& gmae = dynamic_cast<Game&>(Engine::Get());
 			gmae.ToggleMenu();

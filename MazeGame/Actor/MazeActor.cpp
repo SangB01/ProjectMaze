@@ -46,15 +46,15 @@
 			return L'▣';
 
 		case TileType::Portal2:
-			return L'▣';
+			return L'◇';
 
 		case TileType::Portal3:
-			return L'▣';
+			return L'◆';
 
 		case TileType::Exit:
-			return L'◇';
+			return L'☆';
 		case TileType::Key:
-			return L'◆';
+			return L'★';
 		}
 
 		return L' ';

@@ -1,6 +1,7 @@
 #pragma once
 #include <Level/Level.h>
 #include "MazeMap.h"
+#include <Game/Timer.h>
 
 using namespace Craft;
 	class MazeLevel : public Craft::Level
@@ -29,5 +30,9 @@ using namespace Craft;
 
 		Vector2 leftOrigin = Vector2::Zero;
 		Vector2 rightOrigin = Vector2::Zero;
+
+		Timer timer;
+
+		std::shared_ptr<Actor> timerText;
 	};
 
