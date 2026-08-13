@@ -70,11 +70,11 @@
 		Vector2 playerStartPosition(1, 1);
 
 		// 플레이어 생성
-		SpawnActor<Player>(&leftMaze, leftOrigin, playerStartPosition);
+		player = SpawnActor<Player>(&leftMaze, leftOrigin, playerStartPosition);
 
 		SpawnActor<ExitActor>(&rightMaze, rightOrigin);
 
-		SpawnActor<KeyActor>(&leftMaze, leftOrigin);
+		keyActor = SpawnActor<KeyActor>(&leftMaze, leftOrigin); // 키 값을 저장을 하면서 생성
 		
 		// 포탈 생성
 		//SpawnActor

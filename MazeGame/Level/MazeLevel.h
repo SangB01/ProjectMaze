@@ -3,6 +3,8 @@
 #include "MazeMap.h"
 #include <Game/Timer.h>
 
+class KeyActor;
+class Player;
 using namespace Craft;
 	class MazeLevel : public Craft::Level
 	{
@@ -24,6 +26,8 @@ using namespace Craft;
 			Vector2& outPosition
 		);
 
+		inline std::shared_ptr<Player> GetPlayer() const { return player; }
+
 	private:
 		MazeMap leftMaze;
 		MazeMap rightMaze;
@@ -34,5 +38,7 @@ using namespace Craft;
 		Timer timer;
 
 		std::shared_ptr<Actor> timerText;
+		std::shared_ptr<KeyActor> keyActor;
+		std::shared_ptr<Player> player;
 	};
 

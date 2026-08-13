@@ -11,6 +11,11 @@ class KeyActor : public Actor
 public:
 	KeyActor(MazeMap* maze, const Vector2& mazeOrigin);
 
+	virtual void Tick(float deltaTime) override;
+
+	inline MazeMap* GetMaze() const { return maze; }
+	inline Vector2 GetMazePosition() const { return mazePosition; }
+
 private:
 	MazeMap* maze = nullptr;
 

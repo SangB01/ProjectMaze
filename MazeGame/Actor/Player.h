@@ -17,6 +17,14 @@ public:
 
 	virtual ~Player();
 
+	inline MazeMap* GetMaze() const { return maze; }
+
+	inline Vector2 GetMazePosition() const { return mazePosition; }
+
+	inline bool HasKey() const{ return hasKey; }
+
+	inline void SetHasKey(bool value) { hasKey = value; }
+
 private:
 	virtual void Tick(float deltaTime) override;
 
@@ -34,4 +42,6 @@ private:
 
 	// 미로 내부에서의 플레이어 위치
 	Vector2 mazePosition = Vector2::Zero;
+
+	bool hasKey = false;
 };

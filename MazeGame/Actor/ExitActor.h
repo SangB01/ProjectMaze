@@ -11,6 +11,8 @@ public:
 	ExitActor(
 		MazeMap* maze, const Vector2& mazeOrigin);
 
+	virtual void Tick(float deltaTime) override;
+
 private:
 	MazeMap* maze = nullptr;
 
