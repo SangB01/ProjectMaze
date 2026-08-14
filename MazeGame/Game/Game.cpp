@@ -21,8 +21,11 @@ void Game::StartGame()
 {
 	state = State::GamePlay;
 
+	levelList[static_cast<int>(State::GamePlay)]
+		= std::make_shared<MazeLevel>();
+
 	mainLevel =
-		levelList[static_cast<int>(state)];
+		levelList[static_cast<int>(State::GamePlay)];
 }
 
 void Game::ToggleMenu()

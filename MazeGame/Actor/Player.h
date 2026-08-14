@@ -30,6 +30,9 @@ private:
 	// 방향키 입력 한 번당 한 칸 이동
 	bool Move(const Vector2& direction);
 
+	// 방향으로 이동 가능한지 검사
+	bool CanMove(const Vector2& direction) const;
+
 	void PortalCheck();
 
 private:
@@ -41,6 +44,18 @@ private:
 
 	// 미로 내부에서의 플레이어 위치
 	Vector2 mazePosition = Vector2::Zero;
+
+	// 현재 이동 방향
+	Vector2 moveDirection = Vector2::Zero;
+
+	// 다음 이동 방향
+	Vector2 requestedDirection = Vector2::Zero;
+
+	// 이동시간 누적
+	float moveTimer = 0.0f;
+
+	// 이동 간격
+	float moveInterval = 0.1f;
 
 	bool hasKey = false;
 };

@@ -1,5 +1,5 @@
 ﻿#include "ClearLevel.h"
-
+#include <Level/MainMenuLevel.h>
 #include <Input/Input.h>
 #include <Render/Renderer.h>
 #include <Engine/Engine.h>
@@ -14,7 +14,7 @@ void ClearLevel::Tick(float deltaTime)
         // 아무 키나 새로 눌리면 게임 종료
         if (Input::Get().GetKeyDown(keyCode))
         {
-            Engine::Get().Quit();
+            Engine::Get().AddNewLevel<MainMenuLevel>();
             return;
         }
     }

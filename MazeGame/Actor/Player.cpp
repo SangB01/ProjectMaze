@@ -30,25 +30,49 @@ void Player::Tick(float deltaTime)
 	// 오른쪽
 	if (Input::Get().GetKeyDown(VK_RIGHT))
 	{
-		Move(Vector2(1, 0));
+		requestedDirection = Vector2(1, 0);
 	}
 
 	// 왼쪽
 	if (Input::Get().GetKeyDown(VK_LEFT))
 	{
-		Move(Vector2(-1, 0));
+		requestedDirection = Vector2(-1, 0);
 	}
 
 	// 위
 	if (Input::Get().GetKeyDown(VK_UP))
 	{
-		Move(Vector2(0, -1));
+		requestedDirection = Vector2(0, -1);
 	}
 
 	// 아래
 	if (Input::Get().GetKeyDown(VK_DOWN))
 	{
-		Move(Vector2(0, 1));
+		requestedDirection = Vector2(0, 1);
+	}
+
+	moveTimer += deltaTime;
+
+	if (moveTimer < moveInterval) {
+		return;
+	}
+
+	moveTimer -= moveInterval;
+
+	// 방향전환이 된다면 이동
+	if (requestedDirection != Vector2::Zero) {
+		if (CanMove(requestedDirection)) {
+			moveDirection = requestedDirection;
+		}
+	}
+
+	// 이동방향이 없을때
+	if (moveDirection == Vector2::Zero) {
+		return;
+	}
+
+	if (!Move(moveDirection)) {
+		moveDirection = Vector2::Zero;
 	}
 }
 
@@ -78,6 +102,16 @@ bool Player::Move(const Vector2& direction)
  	PortalCheck();
 
 	return true;
+}
+
+bool Player::CanMove(const Vector2& direction) const
+{
+	if (!maze) {
+		return false;
+	}
+	Vector2 nextPosition = mazePosition + direction;
+
+	return maze->IsWalkable(nextPosition);
 }
 
 void Player::PortalCheck()

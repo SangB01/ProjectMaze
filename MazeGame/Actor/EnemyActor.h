@@ -17,7 +17,7 @@ public:
 
 
 private:
-	float moveSpeed = 5.0f;
+	float moveSpeed = 4.5f;
 
 	float moveTimer = 0.0f;
 
