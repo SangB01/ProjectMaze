@@ -1,10 +1,10 @@
 #pragma once
-
 #include <Level/Level.h>
 #include <string>
 #include <vector>
 #include <memory>
 
+using namespace Craft;
 struct MainMenuItem
 {
     using OnSelected = void(*)();
@@ -35,8 +35,8 @@ private:
 private:
     int currentIndex = 0;
 
-    Craft::Color selectedColor = Craft::Color::Green;
-    Craft::Color unselectedColor = Craft::Color::White;
+    Color selectedColor = Color::Green;
+    Color unselectedColor =  Color::White;
 
     std::vector<std::unique_ptr<MainMenuItem>> itemList;
 };

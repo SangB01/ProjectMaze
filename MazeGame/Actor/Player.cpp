@@ -1,6 +1,7 @@
 ﻿#include "Player.h"
 #include <Input/Input.h>
 #include <Level/MazeLevel.h>
+#include <Actor/EnemyActor.h>
 
 using namespace Craft;
 
@@ -23,6 +24,14 @@ Player::Player(
 
 Player::~Player()
 {
+}
+
+void Player::OnCollision(const std::shared_ptr<Actor>& other)
+{
+	if (other->IsTypeOf<EnemyActor>()) {
+		
+	}
+
 }
 
 void Player::Tick(float deltaTime)

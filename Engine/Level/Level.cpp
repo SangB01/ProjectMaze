@@ -79,8 +79,8 @@ namespace Craft {
 			if (!actor->IsActive()) {
 				continue;
 			}
-/*			// 상태 저장
-			actor->SavePrevioussState();*/
+
+			actor->SavePrevioussState();
 		}
 	}
 }

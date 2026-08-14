@@ -2,7 +2,10 @@
 #include <Level/Level.h>
 #include "MazeMap.h"
 #include <Game/Timer.h>
+#include <Actor/EnemyActor.h>
 
+class EnemyActor;
+class EnemySpawner;
 class KeyActor;
 class Player;
 using namespace Craft;
@@ -40,5 +43,7 @@ using namespace Craft;
 		std::shared_ptr<Actor> timerText;
 		std::shared_ptr<KeyActor> keyActor;
 		std::shared_ptr<Player> player;
+		std::shared_ptr<EnemyActor> enemy;
+		std::shared_ptr<EnemySpawner> enemySpawner;
 	};
 

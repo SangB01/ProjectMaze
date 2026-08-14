@@ -17,6 +17,8 @@ public:
 
 	virtual ~Player();
 
+	virtual void OnCollision(const std::shared_ptr<Actor>& other) override;
+
 	inline MazeMap* GetMaze() const { return maze; }
 
 	inline Vector2 GetMazePosition() const { return mazePosition; }
@@ -24,6 +26,7 @@ public:
 	inline bool HasKey() const{ return hasKey; }
 
 	inline void SetHasKey(bool value) { hasKey = value; }
+
 
 private:
 	virtual void Tick(float deltaTime) override;

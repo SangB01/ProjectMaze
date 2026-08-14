@@ -2,7 +2,7 @@
 #include <Level/Level.h>
 #include <Input/Input.h>
 #include <Render/Renderer.h>
-
+#include <Physics/CollisionSystem.h>
 #include <iostream>
 #include <Windows.h>  
 #include <cassert>
@@ -160,6 +160,9 @@ namespace Craft {
 		}
 
 		mainLevel->Tick(deltaTime);
+
+		CollisionSystem collisionSystem;
+		collisionSystem.ProcessCollision(mainLevel->actorList);
 	}
 
 	void Engine::Draw()

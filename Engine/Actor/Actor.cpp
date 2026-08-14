@@ -39,6 +39,10 @@ namespace Craft
 
 	}
 
+	void Actor::OnCollision(const std::shared_ptr<Actor>& other)
+	{
+	}
+
 	void Actor::Destroy()
 	{
 		// 삭제 예약 설정.

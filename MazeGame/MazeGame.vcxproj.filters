@@ -54,6 +54,15 @@
     <ClCompile Include="Level\ClearLevel.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>
+    <ClCompile Include="Actor\EnemyActor.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="Level\FailedLevel.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="Actor\EnemySpawner.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Level\MazeMap.h">
@@ -90,6 +99,15 @@
       <Filter>헤더 파일</Filter>
     </ClInclude>
     <ClInclude Include="Level\ClearLevel.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="Actor\EnemyActor.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="Level\FailedLevel.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="Actor\EnemySpawner.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
   </ItemGroup>
