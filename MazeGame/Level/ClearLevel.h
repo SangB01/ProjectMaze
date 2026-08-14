@@ -4,7 +4,7 @@
 
 using namespace Craft;
 
-class ClearLevel : public Craft::Level
+class ClearLevel : public Level
 {
     TYPE_DECLARATIONS(ClearLevel, Level)
 

@@ -3,7 +3,7 @@
 #include <Level/MazeLevel.h>
 
 KeyActor::KeyActor(MazeMap* maze, const Vector2& mazeOrigin)
-	:super(L"K", Vector2::Zero, Color::Red), maze(maze), mazeOrigin(mazeOrigin)
+	:super(L"☆", Vector2::Zero, Color::Green), maze(maze)
 {
 	sortingOrder = 5;
 

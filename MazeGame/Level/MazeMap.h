@@ -1,5 +1,4 @@
 ﻿#pragma once
-#include <Level/Level.h>
 #include <Math/Vector2.h>
 #include <vector>
 
@@ -11,8 +10,6 @@ namespace Craft {
 		Portal1,
 		Portal2,
 		Portal3,
-		Exit,
-		Key
 	};
 	class MazeMap
 	{

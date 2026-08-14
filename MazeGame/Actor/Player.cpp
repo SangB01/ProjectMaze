@@ -1,7 +1,7 @@
 ﻿#include "Player.h"
 #include <Input/Input.h>
-#include <Level/MazeLevel.h>
-#include <Actor/EnemyActor.h>
+#include <Actor/PortalActor.h>
+#include <Level/Level.h>
 
 using namespace Craft;
 
@@ -20,18 +20,6 @@ Player::Player(
 {
 	// 플레이어를 미로보다 앞에 렌더링
 	sortingOrder = 10;
-}
-
-Player::~Player()
-{
-}
-
-void Player::OnCollision(const std::shared_ptr<Actor>& other)
-{
-	if (other->IsTypeOf<EnemyActor>()) {
-		
-	}
-
 }
 
 void Player::Tick(float deltaTime)
@@ -106,13 +94,19 @@ void Player::PortalCheck()
 		return;
 	}
 
-	std::shared_ptr<MazeLevel> level = Cast<MazeLevel>(GetOwner());
+	std::shared_ptr<Level> level = Cast<Level>(GetOwner());
+
+	if (!level) {
+		return;
+	}
+
+	std::shared_ptr<PortalActor> portalActor = level->FindActor<PortalActor>();
 
 	MazeMap* destinationMaze = nullptr;
 	Vector2 destinationOrigin;
 	Vector2 destinationPosition;
 	
-	if (!level->PortalDestination(maze, currentTile, destinationMaze, destinationOrigin, destinationPosition)) {
+	if (!portalActor->PortalDestination(maze, currentTile, destinationMaze, destinationOrigin, destinationPosition)) {
 		return;
 	}
 

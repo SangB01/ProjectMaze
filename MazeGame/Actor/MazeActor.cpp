@@ -50,11 +50,6 @@
 
 		case TileType::Portal3:
 			return L'◆';
-
-		case TileType::Exit:
-			return L'☆';
-		case TileType::Key:
-			return L'★';
 		}
 
 		return L' ';

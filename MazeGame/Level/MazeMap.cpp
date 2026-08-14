@@ -52,7 +52,7 @@ using namespace Craft;
 		tiles[position.y][position.x] = type;
 	}
 
-	bool Craft::MazeMap::randomPathPosition(Vector2& outPosition)
+	bool MazeMap::randomPathPosition(Vector2& outPosition)
 	{
 		while (true) {
 			int x = Util::RandomRange(1, width - 2); // (1,0)부터 
@@ -70,7 +70,7 @@ using namespace Craft;
 		}	
 	}
 
-	bool Craft::MazeMap::TilePosition(TileType type, Vector2& outPosition)
+	bool MazeMap::TilePosition(TileType type, Vector2& outPosition)
 	{
 		for (int y = 0; y < height; ++y) {
 			for (int x = 0; x < width; ++x) {

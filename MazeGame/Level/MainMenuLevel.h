@@ -23,7 +23,7 @@ struct MainMenuItem
     OnSelected onSelected = nullptr;
 };
 
-class MainMenuLevel : public Craft::Level
+class MainMenuLevel : public Level
 {
 public:
     MainMenuLevel();

@@ -3,6 +3,7 @@
 #include <Actor/ExitActor.h>
 #include <Actor/KeyActor.h>
 #include <Actor/EnemySpawner.h>
+#include <Actor/PortalActor.h>
 #include <Util/Util.h>
 #include <Input/Input.h>
 #include <Game/Game.h>
@@ -28,30 +29,6 @@ void MazeLevel::OnInitialized()
 	leftMaze.Generate();
 	rightMaze.Generate();
 
-	TileType portalType[] = {
-		TileType::Portal1,
-		TileType::Portal2,
-		TileType::Portal3,
-	};
-
-	// 포탈 생성
-	for (TileType portalType : portalType) {
-		Vector2 leftportalPosition;
-		Vector2 rightportalPosition;
-
-		if (leftMaze.randomPathPosition(leftportalPosition)) {
-			leftMaze.SetTile(
-				leftportalPosition,
-				portalType
-			);
-		}
-		if (rightMaze.randomPathPosition(rightportalPosition)) {
-			rightMaze.SetTile(
-				rightportalPosition,
-				portalType
-			);
-		}
-	}
 	// 미로가 화면에서 시작할 위치
 	leftOrigin = Vector2(12, 5);
 
@@ -70,6 +47,8 @@ void MazeLevel::OnInitialized()
 		rightOrigin.x + rightMaze.GetWidth() - 1,
 		rightOrigin.y + rightMaze.GetHeight() - 1);
 
+	SpawnActor<PortalActor>(&leftMaze, leftOrigin, &rightMaze, rightOrigin);
+
 	enemySpawner = SpawnActor<EnemySpawner>(mazeLeftTop,mazeRightBottom);
 
 	// 출력 MazeActor 생성
@@ -84,7 +63,7 @@ void MazeLevel::OnInitialized()
 
 	SpawnActor<ExitActor>(&rightMaze, rightOrigin);
 
-	keyActor = SpawnActor<KeyActor>(&leftMaze, leftOrigin); // 키 값을 저장을 하면서 생성
+	SpawnActor<KeyActor>(&leftMaze, leftOrigin);
 
 
 	timerText = SpawnActor<Actor>(L"Time : ", Vector2(38, 2), Color::White);
@@ -114,34 +93,3 @@ void MazeLevel::Tick(float deltaTime)
 		}
 	}
 
-	bool MazeLevel::PortalDestination(MazeMap* currentMaze, TileType portalType, MazeMap*& outMaze, Vector2& outOrigin, Vector2& outPosition)
-	{
-		// 타일 유형 확인
-		if (portalType != TileType::Portal1 &&
-			portalType != TileType::Portal2 &&
-			portalType != TileType::Portal3) 
-		{
-			return false;
-		}
-
-		// 위치 이동
-		if (currentMaze == &leftMaze) {
-			if (!rightMaze.TilePosition(portalType, outPosition)) {
-				return false;
-			}
-			outMaze = &rightMaze;
-			outOrigin = rightOrigin;
-
-			return true;
-		}
-		if (currentMaze == &rightMaze) {
-			if (!leftMaze.TilePosition(portalType, outPosition)) {
-				return false;
-			}
-			outMaze = &leftMaze;
-			outOrigin = leftOrigin;
-
-			return true;
-		}
-		return false;
-	}

@@ -13,14 +13,9 @@ public:
 
 	virtual void Tick(float deltaTime) override;
 
-	inline MazeMap* GetMaze() const { return maze; }
-	inline Vector2 GetMazePosition() const { return mazePosition; }
-
 private:
 	MazeMap* maze = nullptr;
 
 	Vector2 mazePosition;
-	Vector2 mazeOrigin;
-
 };
 

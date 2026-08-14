@@ -2,14 +2,13 @@
 #include <Level/Level.h>
 #include "MazeMap.h"
 #include <Game/Timer.h>
-#include <Actor/EnemyActor.h>
 
 class EnemyActor;
 class EnemySpawner;
 class KeyActor;
 class Player;
 using namespace Craft;
-	class MazeLevel : public Craft::Level
+	class MazeLevel : public Level
 	{
 		TYPE_DECLARATIONS(MazeLevel, Level)
 
@@ -20,14 +19,6 @@ using namespace Craft;
 		virtual void OnInitialized() override;
 
 		virtual void Tick(float deltaTime) override;
-
-		bool PortalDestination(
-			MazeMap* currentMaze,
-			TileType portalType,
-			MazeMap*& outMaze,
-			Vector2& outOrigin,
-			Vector2& outPosition
-		);
 
 		inline std::shared_ptr<Player> GetPlayer() const { return player; }
 
@@ -41,7 +32,6 @@ using namespace Craft;
 		Timer timer;
 
 		std::shared_ptr<Actor> timerText;
-		std::shared_ptr<KeyActor> keyActor;
 		std::shared_ptr<Player> player;
 		std::shared_ptr<EnemyActor> enemy;
 		std::shared_ptr<EnemySpawner> enemySpawner;

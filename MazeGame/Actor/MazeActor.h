@@ -1,7 +1,6 @@
 #pragma once
 #include <Actor/Actor.h>
 #include <Level/MazeMap.h>
-#include <string>
 
 using namespace Craft;
 	class MazeActor : public Actor

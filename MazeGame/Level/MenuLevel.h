@@ -2,6 +2,7 @@
 #include <Level/Level.h>
 #include <string>
 
+using namespace Craft;
 // 메뉴 아이템 구조체
 struct MenuItem {
 	// 메뉴 선택 시 실행할 로직 저장을 위한 함수 포인터
@@ -19,7 +20,7 @@ struct MenuItem {
 	OnSelected onSelected = nullptr;
 };
 
-class MenuLevel : public Craft::Level
+class MenuLevel : public Level
 {
 public:
 	MenuLevel();
@@ -34,10 +35,10 @@ private:
 	int currentIndex = 0;
 
 	// 선택된 메뉴 아이템 색상
-	Craft::Color selectedColor = Craft::Color::Green;
+	Color selectedColor = Color::Green;
 
 	// 미선택된 메뉴 아이템의 색상
-	Craft::Color unselectedColor = Craft::Color::White;
+	Color unselectedColor = Color::White;
 
 	// 메뉴 아이템 배열
 	std::vector<std::unique_ptr<MenuItem>> itemList;

@@ -8,9 +8,6 @@ public:
 	// 타이머 시간 업데이트 함수
 	void Tick(float deltaTime);
 
-	// 경과시간 리셋 함수
-	void Reset();
-
 	void SetTargetTime(float targetTime);
 
 	// 남은 시간 반환 재설정 함수

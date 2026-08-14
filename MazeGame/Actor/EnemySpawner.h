@@ -3,7 +3,7 @@
 
 class EnemyActor;
 using namespace Craft;
-class EnemySpawner : public Craft::Actor
+class EnemySpawner : public Actor
 {
 	TYPE_DECLARATIONS(EnemySpawner, Actor)
 

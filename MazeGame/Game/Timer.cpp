@@ -19,14 +19,3 @@ void Timer::Tick(float deltaTime)
 	}
 }
 
-void Timer::Reset()
-{
-	elapsedTime = 0.0f;
-}
-
-void Timer::SetTargetTime(float targetTime)
-{
-	this->targetTime = targetTime;
-
-	elapsedTime = 0.0f;
-}

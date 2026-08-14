@@ -6,12 +6,12 @@
 enum class State {
 	GamePlay = 0,
 	Menu = 1,
-	MainMenu = 2,
-	Length
+	MainMenu = 2
 };
 
+using namespace Craft;
 // 메뉴 레벨 및 게임 레벨을 관리하는 객체
-class Game : public Craft::Engine
+class Game : public Engine
 {
 public:
 	Game();
@@ -24,7 +24,7 @@ public:
 
 private:
 	// 메뉴 레벨과 게임 레벨을 관리할 배열
-	std::vector<std::shared_ptr<Craft::Level>> levelList;
+	std::vector<std::shared_ptr<Level>> levelList;
 
 	// 현재 활성화된 레벨의 상태를 나타내는 변수
 	State state = State::MainMenu;

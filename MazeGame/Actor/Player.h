@@ -4,7 +4,7 @@
 
 using namespace Craft;
 
-class Player : public Craft::Actor
+class Player : public Actor
 {
 	TYPE_DECLARATIONS(Player, Actor)
 
@@ -14,10 +14,6 @@ public:
 		const Vector2& mazeOrigin,
 		const Vector2& mazePosition
 	);
-
-	virtual ~Player();
-
-	virtual void OnCollision(const std::shared_ptr<Actor>& other) override;
 
 	inline MazeMap* GetMaze() const { return maze; }
 

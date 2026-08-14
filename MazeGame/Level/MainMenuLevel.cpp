@@ -1,10 +1,8 @@
 ﻿#include "MainMenuLevel.h"
-
 #include <Game/Game.h>
 #include <Input/Input.h>
 #include <Render/Renderer.h>
 #include <Engine/Engine.h>
-
 #include <cassert>
 
 using namespace Craft;
@@ -87,9 +85,7 @@ void MainMenuLevel::Draw()
     for (int ix = 0; ix < count; ++ix)
     {
         Color textColor =
-            ix == currentIndex
-            ? selectedColor
-            : unselectedColor;
+            ix == currentIndex? selectedColor : unselectedColor;
 
         std::wstring text;
 

@@ -6,7 +6,7 @@
 
 using namespace Craft;
 EnemyActor::EnemyActor(const Vector2& spawnPoint)
-	:super(L"E", spawnPoint, Color::Red)
+	:super(L">oDo<", spawnPoint, Color::Red)
 {
 	sortingOrder = 20;
 }

@@ -5,17 +5,8 @@
 #include <Level/ClearLevel.h>
 #include <Engine/Engine.h>
 
-ExitActor::ExitActor(
-    MazeMap* maze,
-    const Vector2& mazeOrigin
-)
-    : super(
-        L"T",
-        Vector2::Zero,
-        Color::Green
-    ),
-    maze(maze),
-    mazeOrigin(mazeOrigin)
+ExitActor::ExitActor(MazeMap* maze,const Vector2& mazeOrigin)
+    : super(L"★",Vector2::Zero,Color::Green),maze(maze)
 {
     sortingOrder = 5;
 

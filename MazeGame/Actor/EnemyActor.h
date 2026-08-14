@@ -1,6 +1,5 @@
 ﻿#pragma once
 #include <Actor/Actor.h>
-#include <Engine/Engine.h>
 
 using namespace Craft;
 class EnemyActor : public Actor
