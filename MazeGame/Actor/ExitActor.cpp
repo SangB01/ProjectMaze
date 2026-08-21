@@ -6,7 +6,7 @@
 #include <Engine/Engine.h>
 
 ExitActor::ExitActor(MazeMap* maze,const Vector2& mazeOrigin)
-    : super(L"★",Vector2::Zero,Color::Green),maze(maze)
+    : super(L"▲",Vector2::Zero,Color::Green),maze(maze)
 {
     sortingOrder = 5;
 

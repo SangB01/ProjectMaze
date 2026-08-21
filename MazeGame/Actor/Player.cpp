@@ -148,5 +148,9 @@ void Player::PortalCheck()
 	mazeOrigin = destinationOrigin;
 	mazePosition = destinationPosition;
 
+	moveDirection = Vector2::Zero;
+	requestedDirection = Vector2::Zero;
+	moveTimer = 0.0f;
+
 	SetPosition(mazeOrigin + mazePosition);
 }

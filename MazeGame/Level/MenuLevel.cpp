@@ -3,6 +3,7 @@
 #include <Input/Input.h>
 #include <Render/Renderer.h>
 #include <cassert>
+#include <Level/MainMenuLevel.h>
 
 using namespace Craft;
 MenuLevel::MenuLevel()
@@ -24,7 +25,7 @@ MenuLevel::MenuLevel()
 			L"Quit Game",
 			[]() {
 				// 게임 종료 함수 호출
-				Engine::Get().Quit();
+				Engine::Get().AddNewLevel<MainMenuLevel>();
 			}
 		)
 	);

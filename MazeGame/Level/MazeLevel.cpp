@@ -13,7 +13,7 @@
 
 
 MazeLevel::MazeLevel()
-	: leftMaze(27, 19), rightMaze(27, 19), timer(60.0f)
+	: leftMaze(27, 19), rightMaze(27, 19), timer(40.0f)
 {
 }
 MazeLevel::~MazeLevel()

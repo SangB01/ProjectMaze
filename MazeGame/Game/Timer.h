@@ -3,7 +3,7 @@
 class Timer
 {
 public:
-	Timer(float targetTime = 60.0f);
+	Timer(float targetTime = 40.0f);
 
 	// 타이머 시간 업데이트 함수
 	void Tick(float deltaTime);
