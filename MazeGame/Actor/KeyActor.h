@@ -3,19 +3,18 @@
 #include <Level/MazeMap.h>
 
 using namespace Craft;
-// Key 액터 관리 클래스
+
 class KeyActor : public Actor
 {
 	TYPE_DECLARATIONS(KeyActor, Actor)
 
 public:
-	KeyActor(MazeMap* maze, const Vector2& mazeOrigin);
+	KeyActor(
+		MazeMap* maze,
+		const Vector2& mazeOrigin
+	);
 
-	virtual void Tick(float deltaTime) override;
-
-private:
-	MazeMap* maze = nullptr;
-
-	Vector2 mazePosition;
+	virtual void OnCollision(
+		const std::shared_ptr<Actor>& other
+	) override;
 };
-

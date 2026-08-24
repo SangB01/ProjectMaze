@@ -1,67 +1,55 @@
 ﻿#include "ExitActor.h"
-
 #include <Actor/Player.h>
-#include <Level/MazeLevel.h>
-#include <Level/ClearLevel.h>
-#include <Engine/Engine.h>
 
-ExitActor::ExitActor(MazeMap* maze,const Vector2& mazeOrigin)
-    : super(L"▲",Vector2::Zero,Color::Green),maze(maze)
+ExitActor::ExitActor(
+	MazeMap* maze,
+	const Vector2& mazeOrigin)
+	: super(
+		L"✦",
+		Vector2::Zero,
+		Color::Green
+	)
 {
-    sortingOrder = 5;
+	sortingOrder = 5;
 
-    if (!maze)
-    {
-        return;
-    }
+	if (!maze)
+	{
+		return;
+	}
 
-    if (!maze->randomPathPosition(mazePosition))
-    {
-        return;
-    }
+	Vector2 spawnPosition;
 
-    SetPosition(mazeOrigin + mazePosition);
+	if (!maze->randomPathPosition(
+		spawnPosition))
+	{
+		return;
+	}
+
+	SetPosition(
+		mazeOrigin + spawnPosition
+	);
 }
 
-void ExitActor::Tick(float deltaTime)
+void ExitActor::OnCollision(
+	const std::shared_ptr<Actor>& other)
 {
-    super::Tick(deltaTime);
+	super::OnCollision(other);
 
-    std::shared_ptr<MazeLevel> mazeLevel =
-        Cast<MazeLevel>(GetOwner());
+	std::shared_ptr<Player> player =
+		Cast<Player>(other);
 
-    if (!mazeLevel)
-    {
-        return;
-    }
+	if (!player)
+	{
+		return;
+	}
 
-    std::shared_ptr<Player> player =
-        mazeLevel->GetPlayer();
+	// 열쇠 없으면 탈출 불가능
+	if (!player->HasKey())
+	{
+		return;
+	}
 
-    if (!player)
-    {
-        return;
-    }
-
-    // 출구가 있는 미로와
-    // 플레이어가 있는 미로가 다른 경우
-    if (player->GetMaze() != maze)
-    {
-        return;
-    }
-
-    // 열쇠가 없는 경우
-    if (!player->HasKey())
-    {
-        return;
-    }
-
-    // 플레이어가 출구 위치에 도착하지 않은 경우
-    if (player->GetMazePosition() != mazePosition)
-    {
-        return;
-    }
-
-    // 모든 클리어 조건 만족
-    Engine::Get().AddNewLevel<ClearLevel>();
+	// ExitActor가 직접 ClearLevel을 띄우지 않는다.
+	// 단순히 클리어 요청 상태만 만든다.
+	clearRequested = true;
 }

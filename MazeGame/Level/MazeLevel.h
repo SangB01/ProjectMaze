@@ -1,39 +1,58 @@
-#pragma once
+﻿#pragma once
+
 #include <Level/Level.h>
-#include "MazeMap.h"
 #include <Game/Timer.h>
+
+#include "MazeMap.h"
+
+using namespace Craft;
 
 class EnemyActor;
 class EnemySpawner;
-class KeyActor;
+class ExitActor;
 class Player;
-using namespace Craft;
-	class MazeLevel : public Level
-	{
-		TYPE_DECLARATIONS(MazeLevel, Level)
 
-	public:
-		MazeLevel();
-		virtual ~MazeLevel();
+class MazeLevel : public Level
+{
+	TYPE_DECLARATIONS(MazeLevel, Level)
 
-		virtual void OnInitialized() override;
+public:
+	MazeLevel();
 
-		virtual void Tick(float deltaTime) override;
+	virtual ~MazeLevel() = default;
 
-		inline std::shared_ptr<Player> GetPlayer() const { return player; }
+	virtual void OnInitialized() override;
 
-	private:
-		MazeMap leftMaze;
-		MazeMap rightMaze;
+	virtual void Tick(
+		float deltaTime
+	) override;
 
-		Vector2 leftOrigin = Vector2::Zero;
-		Vector2 rightOrigin = Vector2::Zero;
+private:
+	// 실제 미로 데이터
+	MazeMap leftMaze;
+	MazeMap rightMaze;
 
-		Timer timer;
+	// 미로 화면 위치
+	Vector2 leftOrigin =
+		Vector2::Zero;
 
-		std::shared_ptr<Actor> timerText;
-		std::shared_ptr<Player> player;
-		std::shared_ptr<EnemyActor> enemy;
-		std::shared_ptr<EnemySpawner> enemySpawner;
-	};
+	Vector2 rightOrigin =
+		Vector2::Zero;
 
+	// 제한 시간
+	Timer timer;
+
+	// 시간 출력
+	std::shared_ptr<Actor> timerText;
+
+	// 게임 주요 객체
+	std::shared_ptr<Player> player;
+
+	std::shared_ptr<EnemyActor> enemy;
+
+	std::shared_ptr<EnemySpawner>
+		enemySpawner;
+
+	std::shared_ptr<ExitActor>
+		exitActor;
+};

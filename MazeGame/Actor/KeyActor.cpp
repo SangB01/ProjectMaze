@@ -1,42 +1,49 @@
 ﻿#include "KeyActor.h"
 #include <Actor/Player.h>
-#include <Level/MazeLevel.h>
 
-KeyActor::KeyActor(MazeMap* maze, const Vector2& mazeOrigin)
-	:super(L"△", Vector2::Zero, Color::Green), maze(maze)
+KeyActor::KeyActor(
+	MazeMap* maze,
+	const Vector2& mazeOrigin)
+	: super(
+		L"⚿",
+		Vector2::Zero,
+		Color::Green
+	)
 {
 	sortingOrder = 5;
 
-	if (!maze) {
+	if (!maze)
+	{
 		return;
 	}
 
-	if (!maze->randomPathPosition(mazePosition)) {
+	Vector2 spawnPosition;
+
+	if (!maze->randomPathPosition(
+		spawnPosition))
+	{
 		return;
 	}
 
-	SetPosition(mazeOrigin + mazePosition);
+	SetPosition(
+		mazeOrigin + spawnPosition
+	);
 }
 
-void KeyActor::Tick(float deltaTime) {
-	super::Tick(deltaTime);
-	
-	std::shared_ptr<MazeLevel> mazeLevel = Cast<MazeLevel>(GetOwner());
+void KeyActor::OnCollision(
+	const std::shared_ptr<Actor>& other)
+{
+	super::OnCollision(other);
 
-	if (!mazeLevel) {
+	std::shared_ptr<Player> player =
+		Cast<Player>(other);
+
+	if (!player)
+	{
 		return;
 	}
 
-	std::shared_ptr<Player> player = mazeLevel->GetPlayer();
+	player->AcquireKey();
 
-	// 다른 미로면 획득 불가능
-	if (player->GetMaze() != maze) {
-		return;
-	}
-
-	if (player->GetMazePosition() != mazePosition) {
-		return;
-	}
-	player->SetHasKey(true);
 	Destroy();
 }

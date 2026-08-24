@@ -1,7 +1,5 @@
 ﻿#include "Player.h"
 #include <Input/Input.h>
-#include <Actor/PortalActor.h>
-#include <Level/Level.h>
 
 using namespace Craft;
 
@@ -18,34 +16,28 @@ Player::Player(
 	mazeOrigin(mazeOrigin),
 	mazePosition(mazePosition)
 {
-	// 플레이어를 미로보다 앞에 렌더링
 	sortingOrder = 10;
 }
 
 void Player::Tick(float deltaTime)
 {
-	// 부모 Actor의 Tick 호출
 	super::Tick(deltaTime);
 
-	// 오른쪽
 	if (Input::Get().GetKeyDown(VK_RIGHT))
 	{
 		requestedDirection = Vector2(1, 0);
 	}
 
-	// 왼쪽
 	if (Input::Get().GetKeyDown(VK_LEFT))
 	{
 		requestedDirection = Vector2(-1, 0);
 	}
 
-	// 위
 	if (Input::Get().GetKeyDown(VK_UP))
 	{
 		requestedDirection = Vector2(0, -1);
 	}
 
-	// 아래
 	if (Input::Get().GetKeyDown(VK_DOWN))
 	{
 		requestedDirection = Vector2(0, 1);
@@ -53,104 +45,104 @@ void Player::Tick(float deltaTime)
 
 	moveTimer += deltaTime;
 
-	if (moveTimer < moveInterval) {
+	if (moveTimer < moveInterval)
+	{
 		return;
 	}
 
 	moveTimer -= moveInterval;
 
-	// 방향전환이 된다면 이동
-	if (requestedDirection != Vector2::Zero) {
-		if (CanMove(requestedDirection)) {
+	// 요청 방향으로 방향 전환이 가능하다면 전환
+	if (requestedDirection != Vector2::Zero)
+	{
+		if (CanMove(requestedDirection))
+		{
 			moveDirection = requestedDirection;
 		}
 	}
 
-	// 이동방향이 없을때
-	if (moveDirection == Vector2::Zero) {
+	if (moveDirection == Vector2::Zero)
+	{
 		return;
 	}
 
-	if (!Move(moveDirection)) {
+	// 진행 방향이 막혔다면 정지
+	if (!Move(moveDirection))
+	{
 		moveDirection = Vector2::Zero;
 	}
 }
 
 bool Player::Move(const Vector2& direction)
 {
-	// 미로가 없으면 이동 불가능
 	if (!maze)
 	{
 		return false;
 	}
 
-	// 이동하려는 다음 위치
-	Vector2 nextPosition = mazePosition + direction;
+	Vector2 nextPosition =
+		mazePosition + direction;
 
-	// 벽 또는 이동할 수 없는 위치라면 이동하지 않음
 	if (!maze->IsWalkable(nextPosition))
 	{
 		return false;
 	}
 
-	// 미로 내부 좌표 변경
 	mazePosition = nextPosition;
 
-	// 실제 화면상의 Player 위치 변경
-	SetPosition(mazeOrigin + mazePosition);
-
- 	PortalCheck();
+	SetPosition(
+		mazeOrigin + mazePosition
+	);
 
 	return true;
 }
 
-bool Player::CanMove(const Vector2& direction) const
+bool Player::CanMove(
+	const Vector2& direction) const
 {
-	if (!maze) {
+	if (!maze)
+	{
 		return false;
 	}
-	Vector2 nextPosition = mazePosition + direction;
+
+	Vector2 nextPosition =
+		mazePosition + direction;
 
 	return maze->IsWalkable(nextPosition);
 }
 
-void Player::PortalCheck()
+void Player::AcquireKey()
 {
-	if (!maze) {
+	hasKey = true;
+}
+
+void Player::TeleportTo(
+	MazeMap* newMaze,
+	const Vector2& newOrigin,
+	const Vector2& newPosition)
+{
+	if (!newMaze)
+	{
 		return;
 	}
 
-	TileType currentTile = maze->GetTile(mazePosition);
+	// 현재 미로 정보 변경
+	maze = newMaze;
+	mazeOrigin = newOrigin;
+	mazePosition = newPosition;
 
-	if (currentTile != TileType::Portal1 &&
-		currentTile != TileType::Portal2 &&
-		currentTile != TileType::Portal3) {
-		return;
-	}
-
-	std::shared_ptr<Level> level = Cast<Level>(GetOwner());
-
-	if (!level) {
-		return;
-	}
-
-	std::shared_ptr<PortalActor> portalActor = level->FindActor<PortalActor>();
-
-	MazeMap* destinationMaze = nullptr;
-	Vector2 destinationOrigin;
-	Vector2 destinationPosition;
-	
-	if (!portalActor->PortalDestination(maze, currentTile, destinationMaze, destinationOrigin, destinationPosition)) {
-		return;
-	}
-
-	maze = destinationMaze;
-	mazeOrigin = destinationOrigin;
-	mazePosition = destinationPosition;
-
+	// 포탈 이동 후 자동 이동 정지
 	moveDirection = Vector2::Zero;
 	requestedDirection = Vector2::Zero;
 	moveTimer = 0.0f;
 
-	SetPosition(mazeOrigin + mazePosition);
+	SetPosition(
+		mazeOrigin + mazePosition
+	);
+
+	// 순간이동은 일반 이동이 아니므로
+	// 이전 위치도 현재 위치로 맞춘다.
+	// 그렇지 않으면 CollisionSystem이
+	// 포탈 사이 전체 거리를 이동했다고 판단할 수 있음.
+	SavePrevioussState();
 }

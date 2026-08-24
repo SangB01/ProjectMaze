@@ -1,95 +1,239 @@
 ﻿#include "MazeLevel.h"
-#include <Actor/MazeActor.h>
+
+#include <Actor/EnemyActor.h>
+#include <Actor/EnemySpawner.h>
 #include <Actor/ExitActor.h>
 #include <Actor/KeyActor.h>
-#include <Actor/EnemySpawner.h>
+#include <Actor/MazeActor.h>
+#include <Actor/Player.h>
 #include <Actor/PortalActor.h>
-#include <Util/Util.h>
-#include <Input/Input.h>
+
+#include <Engine/Engine.h>
+
 #include <Game/Game.h>
+
+#include <Input/Input.h>
+
+#include <Level/ClearLevel.h>
+#include <Level/FailedLevel.h>
+
+#include <Util/Util.h>
+
 #include <Windows.h>
 #include <cmath>
-#include <Actor/Player.h>
-
 
 MazeLevel::MazeLevel()
-	: leftMaze(27, 19), rightMaze(27, 19), timer(40.0f)
+	: leftMaze(27, 19),
+	rightMaze(27, 19),
+	timer(40.0f)
 {
 }
-MazeLevel::~MazeLevel()
-{
-}
+
 void MazeLevel::OnInitialized()
 {
 	super::OnInitialized();
 
 	Util::SetRandomSeed();
 
+	// ----------------------------
 	// 미로 생성
+	// ----------------------------
+
 	leftMaze.Generate();
 	rightMaze.Generate();
 
-	// 미로가 화면에서 시작할 위치
-	leftOrigin = Vector2(12, 5);
+	leftOrigin =
+		Vector2(12, 5);
 
-	// 미로 사이 간격
 	const int mazeGap = 8;
 
-	// 오른쪽 미로 생성 시작 위치
-	rightOrigin = Vector2(
-		leftOrigin.x + leftMaze.GetWidth() + mazeGap,
-		leftOrigin.y);
+	rightOrigin =
+		Vector2(
+			leftOrigin.x +
+			leftMaze.GetWidth() +
+			mazeGap,
 
+			leftOrigin.y
+		);
+
+	// Enemy 생성 범위 계산
 	Vector2 mazeLeftTop =
 		leftOrigin;
 
 	Vector2 mazeRightBottom(
-		rightOrigin.x + rightMaze.GetWidth() - 1,
-		rightOrigin.y + rightMaze.GetHeight() - 1);
+		rightOrigin.x +
+		rightMaze.GetWidth() - 1,
 
-	SpawnActor<PortalActor>(&leftMaze, leftOrigin, &rightMaze, rightOrigin);
+		rightOrigin.y +
+		rightMaze.GetHeight() - 1
+	);
 
-	enemySpawner = SpawnActor<EnemySpawner>(mazeLeftTop,mazeRightBottom);
+	// ----------------------------
+	// 미로 출력
+	// ----------------------------
 
-	// 출력 MazeActor 생성
-	SpawnActor<MazeActor>(&leftMaze, leftOrigin);
-	SpawnActor<MazeActor>(&rightMaze, rightOrigin);
+	SpawnActor<MazeActor>(
+		&leftMaze,
+		leftOrigin
+	);
 
-	// 플레이어 시작 위치 (임시)
-	Vector2 playerStartPosition(1, 1);
+	SpawnActor<MazeActor>(
+		&rightMaze,
+		rightOrigin
+	);
 
-	// 플레이어 생성
-	player = SpawnActor<Player>(&leftMaze, leftOrigin, playerStartPosition);
+	// ----------------------------
+	// Player
+	// ----------------------------
 
-	SpawnActor<ExitActor>(&rightMaze, rightOrigin);
+	Vector2 playerStartPosition(
+		1,
+		1
+	);
 
-	SpawnActor<KeyActor>(&leftMaze, leftOrigin);
+	player =
+		SpawnActor<Player>(
+			&leftMaze,
+			leftOrigin,
+			playerStartPosition
+		);
 
+	// ----------------------------
+	// Portal
+	// ----------------------------
 
-	timerText = SpawnActor<Actor>(L"Time : ", Vector2(38, 2), Color::White);
+	SpawnActor<PortalActor>(
+		player,
+		&leftMaze,
+		leftOrigin,
+		&rightMaze,
+		rightOrigin
+	);
 
+	// ----------------------------
+	// Exit
+	// ----------------------------
 
+	exitActor =
+		SpawnActor<ExitActor>(
+			&rightMaze,
+			rightOrigin
+		);
+
+	// ----------------------------
+	// Key
+	// ----------------------------
+
+	SpawnActor<KeyActor>(
+		&leftMaze,
+		leftOrigin
+	);
+
+	// ----------------------------
+	// Enemy Spawner
+	// ----------------------------
+
+	enemySpawner =
+		SpawnActor<EnemySpawner>(
+			mazeLeftTop,
+			mazeRightBottom,
+			player
+		);
+
+	// ----------------------------
+	// Timer UI
+	// ----------------------------
+
+	timerText =
+		SpawnActor<Actor>(
+			L"Time : ",
+			Vector2(38, 2),
+			Color::White
+		);
 }
 
 void MazeLevel::Tick(float deltaTime)
 {
 	super::Tick(deltaTime);
 
+	// ----------------------------
+	// Clear 판정
+	// ----------------------------
+
+	if (
+		exitActor &&
+		exitActor->IsClearRequested())
+	{
+		Engine::Get()
+			.AddNewLevel<ClearLevel>();
+
+		return;
+	}
+
+	// ----------------------------
+	// Failed 판정
+	// ----------------------------
+
+	if (
+		enemy &&
+		enemy->HasHitPlayer())
+	{
+		Engine::Get()
+			.AddNewLevel<FailedLevel>();
+
+		return;
+	}
+
+	// ----------------------------
+	// Timer
+	// ----------------------------
+
 	timer.Tick(deltaTime);
 
-	int Timer = static_cast<int>(std::ceill(timer.RemainTime()));
-	if (timerText) {
+	int remainingTime =
+		static_cast<int>(
+			std::ceil(
+				timer.RemainTime()
+			)
+			);
+
+	if (timerText)
+	{
 		timerText->ChangeImage(
-			L"Time : " + std::to_wstring(Timer));
+			L"Time : " +
+			std::to_wstring(
+				remainingTime
+			)
+		);
 	}
 
-	if (timer.IsTimeOut() && !enemy && enemySpawner){
-		enemy = enemySpawner->SpawnEnemy();
-		}
+	// ----------------------------
+	// 제한시간 종료 → Enemy 생성
+	// ----------------------------
 
-		if (Input::Get().GetKeyDown(VK_ESCAPE)) {
-			Game& gmae = dynamic_cast<Game&>(Engine::Get());
-			gmae.ToggleMenu();
-		}
+	if (
+		timer.IsTimeOut() &&
+		!enemy &&
+		enemySpawner)
+	{
+		enemy =
+			enemySpawner
+			->SpawnEnemy();
 	}
 
+	// ----------------------------
+	// Pause
+	// ----------------------------
+
+	if (
+		Input::Get()
+		.GetKeyDown(VK_ESCAPE))
+	{
+		Game& game =
+			dynamic_cast<Game&>(
+				Engine::Get()
+				);
+
+		game.ToggleMenu();
+	}
+}

@@ -1,49 +1,102 @@
 ﻿#include "EnemySpawner.h"
+
 #include <Actor/EnemyActor.h>
+#include <Actor/Player.h>
 #include <Level/Level.h>
 #include <Util/Util.h>
 
 using namespace Craft;
-EnemySpawner::EnemySpawner(const Vector2& leftTop,const Vector2& rightBottom)
-    :leftTop(leftTop), rightBottom(rightBottom)
+
+EnemySpawner::EnemySpawner(
+	const Vector2& leftTop,
+	const Vector2& rightBottom,
+	const std::shared_ptr<Player>& target)
+	: leftTop(leftTop),
+	rightBottom(rightBottom),
+	target(target)
 {
 }
 
-std::shared_ptr<EnemyActor> EnemySpawner::SpawnEnemy()
+std::shared_ptr<EnemyActor>
+EnemySpawner::SpawnEnemy()
 {
-    std::shared_ptr<Level> owner = GetOwner();
+	std::shared_ptr<Level> owner =
+		GetOwner();
 
-    if (!owner) {
-        return nullptr;
-    }
+	std::shared_ptr<Player> player =
+		target.lock();
 
-    Vector2 spawnPosition = randomPosition();
+	if (!owner || !player)
+	{
+		return nullptr;
+	}
 
-    return owner->SpawnActor<EnemyActor>(spawnPosition);
+	Vector2 spawnPosition =
+		RandomPosition();
+
+	return owner->SpawnActor<EnemyActor>(
+		spawnPosition,
+		player
+	);
 }
 
-Vector2 EnemySpawner::randomPosition()
+Vector2 EnemySpawner::RandomPosition()
 {
-    // 미로와 거리
-    const int dis = 2;
+	const int distance = 2;
 
-    const int left = leftTop.x - dis;
-    const int right = rightBottom.x + dis;
-    const int top = leftTop.y - dis;
-    const int bottom = rightBottom.y + dis;
+	const int left =
+		leftTop.x - distance;
 
-    int side = Util::RandomRange(0, 3); // 각 방향을 숫자화
+	const int right =
+		rightBottom.x + distance;
 
-    switch (side) {
-    case 0:
-        return Vector2(Util::RandomRange(left, right), top);
-    case 1:
-        return Vector2(Util::RandomRange(left, right), bottom);
-    case 2:
-        return Vector2(left,Util::RandomRange(top, bottom));
-    case 3:
-        return Vector2(right, Util::RandomRange(top, bottom));
-    }
-    return Vector2::Zero;
+	const int top =
+		leftTop.y - distance;
 
+	const int bottom =
+		rightBottom.y + distance;
+
+	int side =
+		Util::RandomRange(0, 3);
+
+	switch (side)
+	{
+	case 0:
+		return Vector2(
+			Util::RandomRange(
+				left,
+				right
+			),
+			top
+		);
+
+	case 1:
+		return Vector2(
+			Util::RandomRange(
+				left,
+				right
+			),
+			bottom
+		);
+
+	case 2:
+		return Vector2(
+			left,
+			Util::RandomRange(
+				top,
+				bottom
+			)
+		);
+
+	case 3:
+		return Vector2(
+			right,
+			Util::RandomRange(
+				top,
+				bottom
+			)
+		);
+	}
+
+	return Vector2::Zero;
 }

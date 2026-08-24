@@ -1,9 +1,10 @@
 ﻿#include "MazeActor.h"
 #include <Render/Renderer.h>
 #include <Math/Color.h>
+#include <string>
 
 	MazeActor::MazeActor(MazeMap* maze, const Vector2& position)
-		:super(L"", position, Color::Yellow), maze(maze)
+		:super(L"", position, Color::DarkGray), maze(maze)
 	{
 	}
 	MazeActor::~MazeActor()
@@ -37,19 +38,10 @@
 	{
 		switch (type) {
 		case TileType::Wall:
-			return L'█';
+			return L'▓';
 
 		case TileType::Path:
-			return L' ';
-
-		case TileType::Portal1:
-			return L'▣';
-
-		case TileType::Portal2:
-			return L'◇';
-
-		case TileType::Portal3:
-			return L'◆';
+			return L'·';
 		}
 
 		return L' ';

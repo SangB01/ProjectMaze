@@ -3,18 +3,26 @@
 #include <Level/MazeMap.h>
 
 using namespace Craft;
+
 class ExitActor : public Actor
 {
 	TYPE_DECLARATIONS(ExitActor, Actor)
 
 public:
-	ExitActor(MazeMap* maze, const Vector2& mazeOrigin);
+	ExitActor(
+		MazeMap* maze,
+		const Vector2& mazeOrigin
+	);
 
-	virtual void Tick(float deltaTime) override;
+	virtual void OnCollision(
+		const std::shared_ptr<Actor>& other
+	) override;
+
+	inline bool IsClearRequested() const
+	{
+		return clearRequested;
+	}
 
 private:
-	MazeMap* maze = nullptr;
-
-	Vector2 mazePosition;
+	bool clearRequested = false;
 };
-
